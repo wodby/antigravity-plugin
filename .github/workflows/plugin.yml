@@ -1,0 +1,45 @@
+name: Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the Antigravity CLI
+        run: curl -fsSL https://antigravity.google/cli/install.sh | bash
+      - name: Validate
+        run: ~/.local/bin/agy plugin validate --strict .
+
+  sync:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Copy the latest Wodby agent package
+        id: sync
+        run: .github/scripts/sync.sh
+      - name: Install the Antigravity CLI
+        if: steps.sync.outputs.version != ''
+        run: curl -fsSL https://antigravity.google/cli/install.sh | bash
+      - name: Validate
+        if: steps.sync.outputs.version != ''
+        run: ~/.local/bin/agy plugin validate --strict .
+      - name: Commit
+        if: steps.sync.outputs.version != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/scripts/commit.sh "Update to Wodby agent package ${{ steps.sync.outputs.version }}"
