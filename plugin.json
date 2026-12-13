@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "wodby",
   "displayName": "Wodby",
-  "version": "0.14.0",
+  "version": "0.14.1",
   "description": "Plan migrations, deploy, configure, review and troubleshoot Wodby 2 applications, manage clusters and data, write CI pipelines, and author reusable services, stacks, and variable providers.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
@@ -13,5 +13,5 @@
   "author": { "name": "Wodby", "url": "https://wodby.com" },
   "homepage": "https://wodby.com/docs/2.0/dev/mcp/",
   "repository": "https://github.com/wodby/antigravity-plugin",
-  "keywords": ["wodby", "kubernetes", "deployment", "migration", "devops", "hosting", "mcp"]
+  "keywords": ["wodby", "kubernetes", "deployment", "migration", "hosting", "mcp"]
 }
